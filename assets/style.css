@@ -1,0 +1,24 @@
+:root{--pink:#f4b6c5;--soft:#fce9ed;--cream:#fff7f1;--brown:#4a2c24;--line:#d9bcae;--side:#f6e3d8}
+body{background:var(--cream);color:var(--brown);font-family:Quicksand,sans-serif;font-weight:500}
+h1,h2,h3{font-weight:700}a{color:#7a4a3c}
+.top{background:var(--soft);border-bottom:2px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:50%;border:1px dashed #d8929f;background:#f9d5dc;display:inline-grid;place-items:center;font-size:.65rem;font-weight:700}
+.brand{color:var(--brown);font-weight:700;text-decoration:none;display:flex;gap:10px;align-items:center}
+.box{background:#fff;border:2px solid var(--line);border-radius:14px;padding:1.25rem}
+.form-control,.form-select{background:var(--cream);border:2px solid var(--line);border-radius:10px}
+.btn-pink{background:var(--pink);border:0;border-radius:12px;color:var(--brown);font-weight:700;padding:.6rem 1.2rem}
+.btn-pink:hover,.btn-pink:focus{background:#eea2b5;color:var(--brown)}
+.auth-wrap{display:grid;grid-template-columns:55% 45%;min-height:100vh}
+.auth-side{background:var(--soft);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;gap:1rem}
+.auth-side .logo{width:86px;height:86px}
+.illu{width:100%;max-width:400px;height:270px;border:2px dashed #d8929f;border-radius:16px;display:grid;place-items:center;background:#fae0e5}
+.auth-main{display:grid;place-items:center;padding:2rem}.auth{width:100%;max-width:400px;padding:2rem}
+.admin-wrap{display:flex;min-height:100vh}
+.side{width:220px;flex:none;background:var(--side);padding:1.5rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.side a.item{padding:.55rem .75rem;border-radius:10px;color:var(--brown);text-decoration:none}
+.side a.active{background:var(--pink);font-weight:700}.side form{margin-top:auto}
+.table thead th{background:var(--soft)}
+.chart{height:140px;display:flex;align-items:flex-end;justify-content:space-around;background:#fae0e5;border:2px dashed #d8929f;border-radius:10px;padding-top:8px}
+.chart div{width:36px;background:var(--pink);border-radius:6px 6px 0 0}
+.chart small{display:block;text-align:center;margin-top:-1.4rem}
+@media(max-width:768px){.auth-wrap{grid-template-columns:1fr}.illu{display:none}.admin-wrap{display:block}.side{width:100%}}
