@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS photobooth_db; USE photobooth_db;
+CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL,email VARCHAR(120) NOT NULL UNIQUE,phone VARCHAR(20),password VARCHAR(255) NOT NULL,role ENUM('admin','customer') NOT NULL DEFAULT 'customer',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE photobooths(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL,description TEXT,photo VARCHAR(255),status ENUM('available','unavailable') DEFAULT 'available');
+CREATE TABLE packages(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL,price INT NOT NULL,duration INT NOT NULL COMMENT 'jam',facilities TEXT);
+CREATE TABLE schedules(id INT AUTO_INCREMENT PRIMARY KEY,photobooth_id INT NOT NULL,date DATE NOT NULL,start_time TIME NOT NULL,end_time TIME NOT NULL,is_available TINYINT DEFAULT 1,FOREIGN KEY(photobooth_id) REFERENCES photobooths(id));
+CREATE TABLE bookings(id INT AUTO_INCREMENT PRIMARY KEY,booking_code VARCHAR(20) NOT NULL UNIQUE,user_id INT NOT NULL,photobooth_id INT NOT NULL,package_id INT NOT NULL,schedule_id INT NULL,booking_date DATE NOT NULL,booking_time TIME NOT NULL,location VARCHAR(255),guests INT,notes TEXT,total_price INT NOT NULL,status ENUM('pending','confirmed','completed','cancelled') DEFAULT 'pending',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id),FOREIGN KEY(photobooth_id) REFERENCES photobooths(id),FOREIGN KEY(package_id) REFERENCES packages(id),FOREIGN KEY(schedule_id) REFERENCES schedules(id));
+CREATE TABLE payments(id INT AUTO_INCREMENT PRIMARY KEY,booking_id INT NOT NULL,proof VARCHAR(255),amount INT NOT NULL,status ENUM('pending','verified','rejected') DEFAULT 'pending',paid_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(booking_id) REFERENCES bookings(id));
+CREATE TABLE gallery(id INT AUTO_INCREMENT PRIMARY KEY,photobooth_id INT,image VARCHAR(255) NOT NULL,caption VARCHAR(150),FOREIGN KEY(photobooth_id) REFERENCES photobooths(id));
+CREATE TABLE reviews(id INT AUTO_INCREMENT PRIMARY KEY,booking_id INT NOT NULL,rating TINYINT NOT NULL,comment TEXT,FOREIGN KEY(booking_id) REFERENCES bookings(id));
+-- Jadikan akunmu admin setelah register:
+-- UPDATE users SET role='admin' WHERE email='emailkamu@contoh.com';
