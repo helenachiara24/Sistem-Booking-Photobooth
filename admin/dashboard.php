@@ -1,6 +1,17 @@
-<?php require '../config/init.php';$auth->require('admin');
-include '../includes/header.php'; ?>
-<h1>Dashboard admin</h1><div class="row g-3 my-2">
-<?php foreach(['total'=>'Jumlah booking','pending'=>'Bayar menunggu','verified'=>'Bayar terverifikasi','income'=>'Total pendapatan'] as $k=>$l): ?>
-<div class="col-6 col-md-3"><div class="box h-100"><div><?=$l?></div><h2 class="h4" id="s-<?=$k?>">0</h2></div></div><?php endforeach; ?></div>
-<?php include '../includes/table.php';include '../includes/footer.php';
+<?php
+$base = '../';
+$role = 'admin';
+include '../config/init.php';
+include '../includes/header.php';
+?>
+<h1>Dashboard admin</h1>
+<div class="row g-3 my-2">
+    <div class="col-6 col-md-3"><div class="box h-100">Jumlah booking<h2 class="h4" id="s-total">0</h2></div></div>
+    <div class="col-6 col-md-3"><div class="box h-100">Bayar menunggu<h2 class="h4" id="s-pending">0</h2></div></div>
+    <div class="col-6 col-md-3"><div class="box h-100">Bayar terverifikasi<h2 class="h4" id="s-verified">0</h2></div></div>
+    <div class="col-6 col-md-3"><div class="box h-100">Total pendapatan<h2 class="h4" id="s-income">0</h2></div></div>
+</div>
+<?php
+include '../includes/table.php';
+include '../includes/footer.php';
+?>

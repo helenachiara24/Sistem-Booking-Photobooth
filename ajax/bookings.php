@@ -1,6 +1,10 @@
 <?php
-require '../config/init.php';
-if(empty($_SESSION['user_id'])){http_response_code(401);exit;}
-$rows=$booking->search($_SESSION['role']==='admin'?null:(int)$_SESSION['user_id'],array_filter($_GET,'is_string'));
-header('Content-Type: application/json');
-echo json_encode(['rows'=>$rows,'summary'=>$booking->summary($rows)]);
+$role = 'semua';
+include '../config/init.php';
+include '../classes/booking.php';
+
+$booking = new booking($conn);
+$userId = $_SESSION['role'] === 'admin' ? NULL : $_SESSION['user_id'];
+$rows = $booking -> getBooking($userId, $_GET);
+header('Content-type: application/json');
+echo json_encode(['rows' => $rows, 'summary' => $booking -> getRingkasan($rows)]);

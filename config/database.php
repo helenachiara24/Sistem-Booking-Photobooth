@@ -1,8 +1,13 @@
 <?php
-class Database{
-  public PDO $pdo;
-  public function __construct(){
-    $this->pdo=new PDO('mysql:host=localhost;dbname=photobooth_db;charset=utf8mb4','root','',
-      [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
-  }
+$servername = "127.0.0.1";
+$username = "root";
+$password = "";
+$dbname = "photobooth_db";
+
+try {
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
+    die("Connection failed: " . $e->getMessage());
 }
+?>
