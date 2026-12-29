@@ -1,6 +1,6 @@
 <?php
 session_start();
-define('BASE','/photobooth/');
+define('BASE','/tekweb_uas/');
 require __DIR__.'/Database.php';
 require __DIR__.'/../classes/Auth.php';
 require __DIR__.'/../classes/Booking.php';
