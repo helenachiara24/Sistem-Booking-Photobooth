@@ -7,5 +7,4 @@ CREATE TABLE bookings(id INT AUTO_INCREMENT PRIMARY KEY,booking_code VARCHAR(20)
 CREATE TABLE payments(id INT AUTO_INCREMENT PRIMARY KEY,booking_id INT NOT NULL,proof VARCHAR(255),amount INT NOT NULL,status ENUM('pending','verified','rejected') DEFAULT 'pending',paid_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(booking_id) REFERENCES bookings(id));
 CREATE TABLE gallery(id INT AUTO_INCREMENT PRIMARY KEY,photobooth_id INT,image VARCHAR(255) NOT NULL,caption VARCHAR(150),FOREIGN KEY(photobooth_id) REFERENCES photobooths(id));
 CREATE TABLE reviews(id INT AUTO_INCREMENT PRIMARY KEY,booking_id INT NOT NULL,rating TINYINT NOT NULL,comment TEXT,FOREIGN KEY(booking_id) REFERENCES bookings(id));
--- Jadikan akunmu admin setelah register:
--- UPDATE users SET role='admin' WHERE email='emailkamu@contoh.com';
+-- UPDATE users SET role='admin' WHERE email='admin@gmail.com' pass 123456789

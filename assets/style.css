@@ -1,4 +1,4 @@
-/* ===== Warna dan dasar ===== */
+/* base bg color  */
 :root {
     --pink: #f4b6c5;
     --soft: #fce9ed;
@@ -23,7 +23,7 @@ a {
     color: #7a4a3c;
 }
 
-/* ===== Navbar customer ===== */
+/* navbar cust */
 .top {
     background: var(--soft);
     border-bottom: 2px solid var(--line);
@@ -50,7 +50,7 @@ a {
     align-items: center;
 }
 
-/* ===== Kotak, form, dan tombol ===== */
+/* button, form, kotak */
 .box {
     background: #fff;
     border: 2px solid var(--line);
@@ -78,7 +78,7 @@ a {
     color: var(--brown);
 }
 
-/* ===== Halaman login dan register ===== */
+/* login & register */
 .auth-wrap {
     display: grid;
     grid-template-columns: 55% 45%;
@@ -124,7 +124,7 @@ a {
     padding: 2rem;
 }
 
-/* ===== Halaman admin ===== */
+/* admin page */
 .admin-wrap {
     display: flex;
     min-height: 100vh;
